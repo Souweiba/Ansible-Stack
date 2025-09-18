@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for mysql
+mysql_root_password: "rootpass"
+mysql_database: "dft_db"
+mysql_user: "dft_user"
+mysql_password: "dft_pass"

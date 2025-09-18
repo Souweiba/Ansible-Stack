@@ -1,0 +1,36 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for mysql
+- name: Install Python MySQL dependencies
+  apt:
+    name: python3-pymysql
+    state: present
+  become: yes
+- name: Install MySQL
+  apt:
+    name: mysql-server
+    state: present
+  become: true
+
+- name: Run MySql
+  service:
+    name: mysql
+    state: started
+    enabled: true
+  become: true
+
+- name: Create database
+  mysql_db:
+    name: "{{ mysql_database }}"
+    state: present
+  become: true
+
+- name: Create User
+  mysql_user:
+    name: "{{ mysql_user }}"
+    password: "{{ mysql_password }}"
+    priv: "*.*:ALL"
+    state: present
+  become: true
+  notify: Restart mysql
+

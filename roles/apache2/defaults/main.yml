@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for apache2
+app_name: "My Apache App"
+app_env: "development"
